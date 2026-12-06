@@ -1,0 +1,2 @@
+# Chapter 6
+Use a separate ch6 Render service. Run npm install (updates lockfile), set DATABASE_CONNECTION_STRING, and import the five database JSON collections in Compass or run npm run seed once against the intended database. npm start runs the server. Check /lab6/status. Classroom sample data only: public CRUD endpoints required for grading; do not store private data or reused passwords. Existing bearer-token sessions retained for client compatibility. Do not change ch5 deployment.

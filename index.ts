@@ -1,16 +1,15 @@
-
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import mongoose from "mongoose";
 import Kambaz from "./Kambaz";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
-
+import Lab6 from "./Lab6/routes";
 const app = express();
-
-app.use(cors({ origin: true }));
+app.use(cors({origin:true}));
 app.use(express.json());
-Lab5(app);
-Kambaz(app);
-Hello(app);
-
-app.listen(process.env.PORT || 4000, () => console.log("Server listening"));
+Lab5(app); Kambaz(app); Lab6(app); Hello(app);
+await mongoose.connect(process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz");
+console.log("MongoDB connected");
+app.listen(process.env.PORT || 4000,()=>console.log("Server listening"));
